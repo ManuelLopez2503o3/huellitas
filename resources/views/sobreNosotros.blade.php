@@ -25,7 +25,7 @@
         <nav class="glass">
             <div class="logo" onclick="showPage('home')">
                 <div class="logo-icon">
-                    <img src="{{ asset('images/LogoHuellitas.jpg') }}" alt="Logo">
+                    <img src="{{ asset('images/logoHuellitas.png') }}" alt="Logo">
                 </div>
             </div>
 
@@ -74,20 +74,23 @@
   <main class="about-container">
     <section class="about-hero">
       <h1>Sobre Nosotros</h1>
-      <p>
-        En Huellitas, nuestra misión es ayudar a perros en situación de calle a encontrar un hogar lleno de amor y cuidados.
-        Trabajamos con refugios, voluntarios y adoptantes para crear un futuro mejor para nuestros amigos peludos.
-      </p>
+<p class="texto-justificado">
+Somos un equipo de desarrolladores en formación que, unidos por la empatía y el compromiso social, creamos <strong>Huellitas</strong>, una plataforma digital orientada al bienestar animal. Nuestro propósito es contribuir a la disminución de perros en situación de calle mediante herramientas tecnológicas que faciliten su rescate, cuidado y adopción responsable.  
+
+Creemos firmemente que cada perro merece un hogar seguro, amoroso y digno, por lo que buscamos conectar a voluntarios, refugios y adoptantes en un mismo espacio, impulsando así una comunidad solidaria que genere un impacto positivo y duradero en la vida de nuestros amigos peludos.
+</p>
     </section>
 
     <!-- Misión -->
     <section class="info-section">
       <div class="section-text">
-        <h2>Nuestra Misión</h2>
-        <p>
-          Rescatamos perros en situación de calle, les brindamos atención médica y encontramos hogares seguros y amorosos.
-          Trabajamos de forma constante para darles una segunda oportunidad y mejorar su calidad de vida.
-        </p>
+       <h2>Nuestra Misión</h2>
+<p class="texto-justificado">
+Brindar apoyo a perros en situación de calle a través de una plataforma digital accesible y funcional que permita visibilizar su situación, facilitar su rescate y promover la adopción responsable.  
+
+Trabajamos constantemente para ofrecer una segunda oportunidad a cada animal, fomentando el respeto, la empatía y el cuidado consciente, con el objetivo de mejorar su calidad de vida y reducir el abandono animal en nuestra comunidad.
+</p>
+
       </div>
       <div class="section-image">
         <img src="images/NM.jpeg" alt="Misión Huellitas: rescate y atención médica">
@@ -98,10 +101,12 @@
     <section class="info-section reverse">
       <div class="section-text">
         <h2>Nuestra Visión</h2>
-        <p>
-          Construir una comunidad unida que impulse la adopción responsable y el bienestar animal, transformando
-          la vida de los perros en situación de calle con el apoyo de refugios, voluntarios y adoptantes.
-        </p>
+<p class="texto-justificado">
+Consolidarnos como una plataforma referente en bienestar y adopción animal, construyendo una red de colaboración entre ciudadanos, refugios y organizaciones comprometidas con la protección de los perros en situación de calle.  
+
+Aspiramos a crear una sociedad más consciente y responsable, donde la adopción sea vista como un acto de amor y compromiso, logrando transformar de manera significativa la vida de miles de animales.
+</p>
+
       </div>
       <div class="section-image">
         <img src="images/NV.jpeg" alt="Visión Huellitas: comunidad de adopción responsable">

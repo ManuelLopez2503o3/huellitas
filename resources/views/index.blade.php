@@ -7,32 +7,299 @@
 
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <!-- AOS -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-
-    <!-- CSS principal del template -->
     <link rel="stylesheet" href="{{ asset('css/templatemo-glossy-touch.css') }}">
     <link rel="stylesheet" href="{{ asset('css/General.css') }}">
 
-    {{-- ESTILOS AGREGADOS PARA EL MAPA Y PARA LA TARJETA DEL PERRO --}}
     <style>
-        /* Contenedor del mapa con estilo tipo glass */
         .map-container #map {
-            height: 450px;
+            height: 460px;
             width: 100%;
-            border-radius: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-        }
-        .map-section,
-        .contact-map-section {
-            padding: 40px 0;
-        }
-        .contact-map {
-            padding: 20px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.12);
         }
 
-        /* 🐾 NUEVO: Tarjeta del perro recomendado dentro del chat */
+        .map-section,
+        .contact-map-section,
+        .home-section {
+            padding: 40px 0;
+        }
+
+        .contact-map {
+            padding: 24px;
+        }
+
+        .section-title-pro {
+            text-align: center;
+            color: #fff;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 12px rgba(0,0,0,.25);
+        }
+
+        .section-subtitle-pro {
+            text-align: center;
+            color: rgba(255,255,255,.92);
+            max-width: 900px;
+            margin: 0 auto 26px auto;
+            line-height: 1.6;
+        }
+
+        .map-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            padding: 14px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .map-toolbar-left {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .map-toolbar-right {
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            text-shadow: 0 2px 6px rgba(0,0,0,.25);
+        }
+
+        .map-filter-label {
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .map-filter-select,
+        .map-filter-button {
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .map-filter-select {
+            min-width: 180px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #1f2937;
+        }
+
+        .map-filter-button {
+            background: rgba(255, 255, 255, 0.22);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .map-filter-button:hover {
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        .pro-grid-3,
+        .pro-grid-4,
+        .featured-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .pro-grid-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .pro-grid-4 {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .featured-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .pro-card {
+            padding: 24px;
+            border-radius: 18px;
+            background: rgba(255,255,255,.11);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,.12);
+            color: #fff;
+        }
+
+        .pro-card h3,
+        .pro-card h4 {
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .pro-card p {
+            color: rgba(255,255,255,.92);
+            line-height: 1.6;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .stat-label {
+            color: rgba(255,255,255,.9);
+            font-weight: 600;
+        }
+
+        .step-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .cta-home {
+            text-align: center;
+            padding: 34px 26px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, rgba(44,174,221,.22), rgba(255,255,255,.10));
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 14px 30px rgba(0,0,0,.14);
+            margin-top: 26px;
+            color: white;
+        }
+
+        .cta-home h3 {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+
+        .cta-home p {
+            max-width: 760px;
+            margin: 0 auto 18px auto;
+            color: rgba(255,255,255,.92);
+        }
+
+        .cta-home-actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .cta-main-btn,
+        .cta-secondary-btn {
+            padding: 12px 18px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 800;
+            letter-spacing: .02em;
+            transition: .2s ease;
+            display: inline-block;
+        }
+
+        .cta-main-btn {
+            background: linear-gradient(135deg, #2CAEDD, #1a8ab3);
+            color: white;
+            box-shadow: 0 8px 20px rgba(26, 138, 179, .35);
+        }
+
+        .cta-secondary-btn {
+            background: rgba(255,255,255,.18);
+            color: white;
+        }
+
+        .cta-main-btn:hover,
+        .cta-secondary-btn:hover {
+            transform: translateY(-1px);
+            opacity: .96;
+        }
+
+        .featured-card {
+            border-radius: 20px;
+            overflow: hidden;
+            background: rgba(255,255,255,.12);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 12px 28px rgba(0,0,0,.14);
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .featured-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .featured-card-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .featured-card h4 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .featured-card p {
+            color: rgba(255,255,255,.92);
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .featured-actions {
+            margin-top: auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 10px;
+        }
+
+        .featured-btn {
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+            color: white;
+            background: linear-gradient(135deg, #2CAEDD, #1a8ab3);
+        }
+
+        .featured-btn.secondary {
+            background: linear-gradient(135deg, #6b7280, #4b5563);
+        }
+
+        .featured-btn.success {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .featured-btn.warning {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        .featured-adopt-form,
+        .mini-adopt-form {
+            margin: 0;
+        }
+
         .dog-card {
             margin: 5px 8px 10px;
             padding: 10px 10px 12px;
@@ -160,11 +427,118 @@
             box-shadow: 0 7px 15px rgba(26, 138, 179, 0.45);
             opacity: 0.96;
         }
+
+        .map-pet-card {
+            width: 290px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: #1f2937;
+        }
+
+        .map-pet-card img {
+            width: 100%;
+            height: 155px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .map-pet-card h4 {
+            margin: 0 0 8px 0;
+            font-size: 16px;
+            font-weight: 800;
+            color: #111827;
+        }
+
+        .map-pet-card p {
+            margin: 0 0 6px 0;
+            font-size: 13px;
+            line-height: 1.4;
+            color: #374151;
+        }
+
+        .map-pet-card .map-pet-address {
+            font-size: 12px;
+            color: #4b5563;
+        }
+
+        .map-pet-card .map-pet-desc {
+            max-height: 56px;
+            overflow: hidden;
+        }
+
+        .map-pet-card .map-pet-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .map-pet-card .map-pet-btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .03em;
+            color: white;
+            background: linear-gradient(135deg, #2CAEDD, #1a8ab3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .map-pet-card .map-pet-btn.secondary {
+            background: linear-gradient(135deg, #6b7280, #4b5563);
+        }
+
+        .map-pet-card .map-pet-btn.success {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .map-pet-card .map-pet-btn.warning {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        @media (max-width: 992px) {
+            .pro-grid-4 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .pro-grid-3,
+            .featured-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .map-toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .map-toolbar-left {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .map-filter-select,
+            .map-filter-button {
+                width: 100%;
+            }
+
+            .pro-grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-home h3 {
+                font-size: 1.6rem;
+            }
+        }
     </style>
 </head>
 
 <body>
-    <!-- FONDO CON FORMAS -->
     <div class="bg-shapes">
         <div class="shape"></div>
         <div class="shape"></div>
@@ -176,13 +550,12 @@
         <div class="shape"></div>
     </div>
 
-    <!-- HEADER -->
     <header>
         <div class="container">
             <nav class="glass">
                 <div class="logo" onclick="showPage('home')">
                     <div class="logo-icon">
-                        <img src="{{ asset('images/logoHuellitas.jpg') }}" alt="Logo de Huellitas, una plataforma para la adopción responsable de perros">
+                        <img src="{{ asset('images/logoHuellitas.png') }}" alt="Logo de Huellitas, una plataforma para la adopción responsable de perros">
                     </div>
                 </div>
 
@@ -197,13 +570,11 @@
                             $usuario = Auth::guard('usuario')->user();
                         @endphp
 
-                        <!-- Botón Cerrar Sesión (mismo estilo que los links) -->
                         <form method="POST" action="{{ route('logout') }}" style="display:inline;">
                             @csrf
                             <button type="submit" class="nav-link-btn" aria-label="Cerrar sesión">Cerrar Sesión</button>
                         </form>
 
-                        <!-- Foto de perfil -->
                         <a href="{{ route('perfil') }}" aria-label="Ver perfil">
                             <img src="{{ $usuario->imagen_base64 }}"
                                  alt="Foto de perfil de {{ $usuario->nombre }}"
@@ -231,7 +602,7 @@
                     </div>
                     <div class="hero">
                         <div class="hero-image">
-                            <img src="images/huellitas.jpg" alt="Perro Rescatado esperando ser adoptado" />
+                            <img src="{{ asset('images/huellitas.jpg') }}" alt="Perro rescatado esperando ser adoptado" />
                         </div>
                     </div>
                 </section>
@@ -240,32 +611,170 @@
                     <div class="feature-card glass">
                         <div class="feature-icon">🏠</div>
                         <h3>Refugios para Perros</h3>
-                        <p>Huellitas conecta a perros rescatados con refugios locales, proporcionando atención médica y cuidados básicos hasta encontrarles un hogar. La plataforma facilita la localización de refugios cercanos y su capacidad de acogida.</p>
+                        <p>Huellitas conecta a perros rescatados con refugios locales, proporcionando atención médica y cuidados básicos hasta encontrarles un hogar.</p>
                     </div>
 
                     <div class="feature-card glass">
                         <div class="feature-icon">🐾</div>
                         <h3>Adopción</h3>
-                        <p>A través de Huellitas, las personas interesadas en adoptar pueden ver perfiles detallados de perros disponibles, fomentando una adopción consciente y responsable para asegurar su bienestar en su nuevo hogar.</p>
+                        <p>Las personas interesadas en adoptar pueden ver perfiles detallados de perros disponibles y dar el primer paso hacia una adopción responsable.</p>
                     </div>
 
                     <div class="feature-card glass">
                         <div class="feature-icon">❤️</div>
                         <h3>Voluntariado</h3>
-                        <p>La app permite que usuarios se registren como voluntarios, ofreciendo su ayuda en refugios o donando recursos para mejorar las condiciones de los perros en situación de calle. Así, construimos una comunidad activa comprometida con el rescate y cuidado animal.</p>
+                        <p>La plataforma impulsa una comunidad comprometida con el rescate, cuidado y bienestar de los perros en situación vulnerable.</p>
                     </div>
                 </section>
-                
-                {{-- MAPA REUBICADO EN LA PÁGINA DE INICIO (#home) --}}
-                <section class="map-section">
-                    <div class="contact-map glass">
-                        <h2>¡Encuéntranos Aquí!</h2>
-                        <div class="map-container" style="position: relative; z-index: 50;">
-                            <div id="map" aria-label="Mapa de ubicación de Huellitas"></div>
+
+                <section class="home-section">
+                    <h2 class="section-title-pro">Cómo funciona Huellitas</h2>
+                    <p class="section-subtitle-pro">
+                        Queremos que adoptar sea un proceso cercano, claro y responsable. Explora mascotas, conoce su ubicación y comienza su adopción desde una experiencia más humana.
+                    </p>
+
+                    <div class="pro-grid-3">
+                        <div class="pro-card">
+                            <div class="step-icon">🔍</div>
+                            <h3>Descubre mascotas</h3>
+                            <p>Conoce perfiles, tamaño, descripción y zona donde se encuentran para elegir con más información.</p>
+                        </div>
+                        <div class="pro-card">
+                            <div class="step-icon">📍</div>
+                            <h3>Ubícalas en el mapa</h3>
+                            <p>Visualiza rápidamente dónde están y filtra por tamaño para encontrar la mascota ideal para ti.</p>
+                        </div>
+                        <div class="pro-card">
+                            <div class="step-icon">❤️</div>
+                            <h3>Inicia la adopción</h3>
+                            <p>Desde el catálogo o desde el mapa puedes dar el siguiente paso y comenzar el proceso de adopción.</p>
                         </div>
                     </div>
                 </section>
-                {{-- FIN DE MAPA REUBICADO --}}
+
+                <section class="home-section">
+                    <h2 class="section-title-pro">Nuestro impacto</h2>
+                    <p class="section-subtitle-pro">
+                        Cada adopción cambia la historia de una mascota y transforma también la de una familia.
+                    </p>
+
+                    <div class="pro-grid-4">
+                        <div class="pro-card">
+                            <div class="stat-number">{{ count($mascotas ?? []) }}</div>
+                            <div class="stat-label">Mascotas registradas</div>
+                        </div>
+                        <div class="pro-card">
+                            <div class="stat-number">{{ collect($mascotas ?? [])->whereNotNull('lat')->whereNotNull('lng')->count() }}</div>
+                            <div class="stat-label">Con ubicación activa</div>
+                        </div>
+                        <div class="pro-card">
+                            <div class="stat-number">{{ collect($mascotas ?? [])->filter(function($m){ return in_array(strtolower($m->tamano ?? ''), ['pequeño','pequeno']); })->count() }}</div>
+                            <div class="stat-label">Pequeños</div>
+                        </div>
+                        <div class="pro-card">
+                            <div class="stat-number">{{ collect($mascotas ?? [])->filter(function($m){ return strtolower($m->tamano ?? '') === 'mediano'; })->count() }}</div>
+                            <div class="stat-label">Medianos</div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="map-section">
+                    <div class="contact-map glass">
+                        <h2 class="section-title-pro" style="margin-bottom:16px;">Mascotas disponibles en el mapa</h2>
+                        <p class="section-subtitle-pro" style="margin-bottom:18px;">
+                            Pasa el cursor por cada marcador para ver la información de la mascota. También puedes adoptar directamente desde la card del mapa.
+                        </p>
+
+                        <div class="map-toolbar">
+                            <div class="map-toolbar-left">
+                                <label for="mapSizeFilter" class="map-filter-label">Filtrar por tamaño:</label>
+                                <select id="mapSizeFilter" class="map-filter-select">
+                                    <option value="">Todas las mascotas</option>
+                                    <option value="pequeno">Pequeño</option>
+                                    <option value="mediano">Mediano</option>
+                                    <option value="grande">Grande</option>
+                                </select>
+
+                                <button type="button" id="resetMapFilter" class="map-filter-button">
+                                    Limpiar filtro
+                                </button>
+                            </div>
+
+                            <div class="map-toolbar-right">
+                                Mascotas visibles en mapa: <span id="mapVisibleCount">0</span>
+                            </div>
+                        </div>
+
+                        <div class="map-container" style="position: relative; z-index: 50;">
+                            <div id="map" aria-label="Mapa de ubicación de Huellitas y mascotas"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="home-section">
+                    <h2 class="section-title-pro">Mascotas destacadas</h2>
+                    <p class="section-subtitle-pro">
+                        Algunas de las mascotas más recientes para que puedas conocerlas rápidamente y adoptar desde aquí.
+                    </p>
+
+                    <div class="featured-grid">
+                        @forelse(collect($mascotas ?? [])->take(3) as $mascota)
+                            @php
+                                $imagenMascota = asset('images/default-dog.jpg');
+                                if (!empty($mascota->imagen) && is_string($mascota->imagen)) {
+                                    if (\Illuminate\Support\Str::startsWith($mascota->imagen, ['http://', 'https://', 'data:image', '/'])) {
+                                        $imagenMascota = $mascota->imagen;
+                                    }
+                                }
+                            @endphp
+
+                            <div class="featured-card">
+                                <img src="{{ $imagenMascota }}" alt="{{ $mascota->nombre }}">
+                                <div class="featured-card-body">
+                                    <h4>{{ $mascota->nombre }}</h4>
+                                    <p><strong>Tamaño:</strong> {{ $mascota->tamano ?? 'No especificado' }}</p>
+                                    <p><strong>Dirección:</strong> {{ $mascota->direccion ?? 'Ubicación no disponible' }}</p>
+                                    <p>{{ $mascota->descripcion ?? 'Sin descripción disponible.' }}</p>
+
+                                    <div class="featured-actions">
+                                        <a href="{{ route('adoptar') }}" class="featured-btn secondary">Ver catálogo</a>
+
+                                        @auth('usuario')
+                                            <form action="{{ route('formadoptar') }}" method="GET" class="featured-adopt-form">
+                                                <input type="hidden" name="mascota_id" value="{{ $mascota->id }}">
+                                                <button type="submit" class="featured-btn success">Adoptar</button>
+                                            </form>
+                                        @else
+                                            <a href="{{ route('login') }}" class="featured-btn warning">Inicia sesión</a>
+                                        @endauth
+                                    </div>
+                                </div>
+                            </div>
+                        @empty
+                            <div class="pro-card" style="grid-column: 1 / -1; text-align:center;">
+                                <h3>Sin mascotas por mostrar</h3>
+                                <p>Cuando registres mascotas con ubicación, aparecerán aquí para destacarlas en la página principal.</p>
+                            </div>
+                        @endforelse
+                    </div>
+                </section>
+
+                <section class="home-section">
+                    <div class="cta-home">
+                        <h3>Haz la diferencia hoy</h3>
+                        <p>
+                            Un hogar responsable puede cambiar una vida para siempre. Explora el mapa, conoce sus historias y da el primer paso para adoptar.
+                        </p>
+                        <div class="cta-home-actions">
+                            <a href="{{ route('adoptar') }}" class="cta-main-btn">Ver catálogo completo</a>
+                            @auth('usuario')
+                                <a href="{{ route('perfil') }}" class="cta-secondary-btn">Ir a mi perfil</a>
+                            @else
+                                <a href="{{ route('login') }}" class="cta-secondary-btn">Iniciar sesión</a>
+                            @endauth
+                        </div>
+                    </div>
+                </section>
 
             </div>
         </div>
@@ -333,7 +842,6 @@
                         </div>
                     </div>
                 </section>
-                
             </div>
         </div>
     </div>
@@ -358,10 +866,8 @@
         </div>
     </div>
 
-    <!-- BURBUJA DEL CHAT -->
     <div id="chat-bubble" style="position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background-color: #2CAEDD; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #fff; font-size: 28px; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.2); z-index: 1000;">💬</div>
     
-    <!-- VENTANA DEL CHAT -->
     <div id="chat-window" style="position: fixed; bottom: 100px; right: 25px; width: 350px; max-width: 90%; height: 450px; background-color: #fff; border-radius: 15px; box-shadow: 0px 8px 20px rgba(0,0,0,0.3); display: none; flex-direction: column; overflow: hidden; z-index: 1000;">
         <div id="chat-header" style="background-color: #2CAEDD; color: white; padding: 15px; font-weight: bold; text-align: center; position: relative;">Chatbot Huellitas
             <button id="close-chat" style="position: absolute; top: 5px; right: 10px; background: transparent; border: none; color: white; font-size: 18px; cursor: pointer;">✖</button>
@@ -369,7 +875,6 @@
 
         <div id="chat-messages" style="flex: 1; padding: 10px; overflow-y: auto; background-color: #f7f7f7; display: flex; flex-direction: column; gap: 5px;"></div>
 
-        {{-- 🐾 NUEVO: Tarjeta del perro recomendado dentro del chat --}}
         <div id="recommended-dog-card" class="dog-card hidden">
             <div class="dog-card-header">
                 <div class="dog-card-title">
@@ -403,6 +908,28 @@
         </div>
     </div>
 
+    <script>
+        const mascotasMapa = [
+            @foreach($mascotas ?? [] as $mascota)
+            {
+                id: {{ $mascota->id }},
+                nombre: @json($mascota->nombre ?? ''),
+                tamano: @json($mascota->tamano ?? ''),
+                descripcion: @json($mascota->descripcion ?? ''),
+                direccion: @json($mascota->direccion ?? ''),
+                lat: {{ $mascota->lat ?? 'null' }},
+                lng: {{ $mascota->lng ?? 'null' }},
+                imagen: @json(asset('images/default-dog.jpg'))
+            },
+            @endforeach
+        ];
+
+        const usuarioAutenticado = @json(Auth::guard('usuario')->check());
+        const loginUrl = @json(route('login'));
+        const formAdoptarUrl = @json(route('formadoptar'));
+        const catalogoUrl = @json(route('adoptar'));
+    </script>
+
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
         AOS.init();
@@ -418,7 +945,6 @@
             const chatMessages = document.getElementById('chat-messages');
             const csrfToken    = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
-            // 🐾 NUEVO: nombre del usuario desde Laravel (si está logueado)
             const nombreUsuario = @auth('usuario')
                 "{{ addslashes(Auth::guard('usuario')->user()->nombre) }}"
             @else
@@ -433,18 +959,15 @@
             const perroDireccion  = document.getElementById('perro-direccion');
             const perroVerMas     = document.getElementById('perro-ver-mas');
 
-            // Abrir chat
             chatBubble.addEventListener('click', () => {
                 chatWindow.style.display = 'flex';
                 messageInput.focus();
             });
 
-            // Cerrar chat
             closeChat.addEventListener('click', () => {
                 chatWindow.style.display = 'none';
             });
 
-            // Mostrar mensajes en el chat
             function addMessage(text, sender) {
                 const msg = document.createElement('div');
                 msg.textContent = text;
@@ -460,7 +983,6 @@
                 chatMessages.scrollTop = chatMessages.scrollHeight;
             }
 
-            // Enviar mensaje
             function sendMessage() {
                 const message = messageInput.value.trim();
                 if (!message) return;
@@ -476,14 +998,13 @@
                     },
                     body: JSON.stringify({
                         message: message,
-                        nombre_usuario: nombreUsuario // 🐾 NUEVO: se envía al backend
+                        nombre_usuario: nombreUsuario
                     })
                 })
                 .then(response => response.json())
                 .then(data => {
                     addMessage(data.chatbotReply || 'No hubo respuesta del chatbot.', 'bot');
 
-                    // 🐾 NUEVO: si hay perro recomendado, llenamos la tarjeta
                     if (data.recommended_dog) {
                         const perro = data.recommended_dog;
 
@@ -501,7 +1022,6 @@
                             perroImg.style.display = 'none';
                         }
 
-                        // Ruta a detalles del perro (ajusta si usas otra)
                         perroVerMas.href = `/mascotas/${perro.id}`;
                     } else {
                         recommendedCard.classList.add('hidden');
@@ -524,16 +1044,164 @@
         });
     </script>
     
-    {{-- MAPA --}}
     <script>
+        let mapaPrincipal = null;
+        let infoWindowGlobal = null;
+        let clustererGlobal = null;
+        let marcadoresGlobales = [];
+        let mascotasValidasGlobales = [];
+
+        function normalizarTamano(valor) {
+            if (!valor) return '';
+            return String(valor)
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/ñ/g, 'n')
+                .trim();
+        }
+
+        function escaparHtml(texto) {
+            if (texto === null || texto === undefined) return '';
+            return String(texto)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function construirAccionesMascota(mascota) {
+            const urlDetalle = `/mascotas/${mascota.id}`;
+            const botonFicha = `<a href="${urlDetalle}" class="map-pet-btn">Ver ficha</a>`;
+            const botonCatalogo = `<a href="${catalogoUrl}" class="map-pet-btn secondary">Ir a catálogo</a>`;
+
+            let botonAdoptar = '';
+            if (usuarioAutenticado) {
+                botonAdoptar = `
+                    <form action="${formAdoptarUrl}" method="GET" class="mini-adopt-form">
+                        <input type="hidden" name="mascota_id" value="${mascota.id}">
+                        <button type="submit" class="map-pet-btn success">Adoptar</button>
+                    </form>
+                `;
+            } else {
+                botonAdoptar = `<a href="${loginUrl}" class="map-pet-btn warning">Inicia sesión</a>`;
+            }
+
+            return `${botonFicha}${botonCatalogo}${botonAdoptar}`;
+        }
+
+        function construirCardMascota(mascota) {
+            const imagen = mascota.imagen || "{{ asset('images/default-dog.jpg') }}";
+            const nombre = escaparHtml(mascota.nombre || 'Mascota sin nombre');
+            const tamano = escaparHtml(mascota.tamano || 'No especificado');
+            const direccion = escaparHtml(mascota.direccion || 'Ubicación no disponible');
+            const descripcion = escaparHtml(mascota.descripcion || 'Sin descripción disponible.');
+
+            return `
+                <div class="map-pet-card">
+                    <img src="${imagen}" alt="${nombre}">
+                    <h4>${nombre}</h4>
+                    <p><strong>Tamaño:</strong> ${tamano}</p>
+                    <p class="map-pet-address"><strong>Dirección:</strong> ${direccion}</p>
+                    <p class="map-pet-desc"><strong>Descripción:</strong> ${descripcion}</p>
+                    <div class="map-pet-actions">
+                        ${construirAccionesMascota(mascota)}
+                    </div>
+                </div>
+            `;
+        }
+
+        function actualizarContadorMapa(total) {
+            const contador = document.getElementById('mapVisibleCount');
+            if (contador) contador.textContent = total;
+        }
+
+        function limpiarMarcadoresYCluster() {
+            if (clustererGlobal) {
+                clustererGlobal.clearMarkers();
+                clustererGlobal = null;
+            }
+
+            marcadoresGlobales.forEach(marker => marker.setMap(null));
+            marcadoresGlobales = [];
+        }
+
+        function aplicarFiltroMapa() {
+            if (!mapaPrincipal || typeof google === 'undefined') return;
+
+            const filtro = normalizarTamano(document.getElementById('mapSizeFilter')?.value || '');
+            limpiarMarcadoresYCluster();
+
+            const bounds = new google.maps.LatLngBounds();
+            const iconoPerro = {
+                url: "https://cdn-icons-png.flaticon.com/512/616/616408.png",
+                scaledSize: new google.maps.Size(38, 38),
+                anchor: new google.maps.Point(19, 19)
+            };
+
+            const mascotasFiltradas = mascotasValidasGlobales.filter(mascota => {
+                if (!filtro) return true;
+                return normalizarTamano(mascota.tamano) === filtro;
+            });
+
+            mascotasFiltradas.forEach((mascota) => {
+                const posicion = {
+                    lat: parseFloat(mascota.lat),
+                    lng: parseFloat(mascota.lng)
+                };
+
+                const marker = new google.maps.Marker({
+                    position: posicion,
+                    map: mapaPrincipal,
+                    title: mascota.nombre || 'Mascota',
+                    icon: iconoPerro
+                });
+
+                const contenido = construirCardMascota(mascota);
+
+                marker.addListener('mouseover', () => {
+                    infoWindowGlobal.setContent(contenido);
+                    infoWindowGlobal.open(mapaPrincipal, marker);
+                });
+
+                marker.addListener('click', () => {
+                    infoWindowGlobal.setContent(contenido);
+                    infoWindowGlobal.open(mapaPrincipal, marker);
+                });
+
+                marcadoresGlobales.push(marker);
+                bounds.extend(posicion);
+            });
+
+            if (mascotasFiltradas.length > 0) {
+                clustererGlobal = new markerClusterer.MarkerClusterer({
+                    map: mapaPrincipal,
+                    markers: marcadoresGlobales
+                });
+            }
+
+            actualizarContadorMapa(mascotasFiltradas.length);
+
+            if (mascotasFiltradas.length > 1) {
+                mapaPrincipal.fitBounds(bounds);
+            } else if (mascotasFiltradas.length === 1) {
+                mapaPrincipal.setCenter(bounds.getCenter());
+                mapaPrincipal.setZoom(15);
+            } else {
+                const centroDefault = { lat: 19.4326, lng: -99.1332 };
+                mapaPrincipal.setCenter(centroDefault);
+                mapaPrincipal.setZoom(12);
+                if (infoWindowGlobal) infoWindowGlobal.close();
+            }
+        }
+
         function initMap() {
-            console.log("INIT MAP SE EJECUTÓ (ESTILIZADO) ✔");
+            const centroDefault = { lat: 19.4326, lng: -99.1332 };
 
-            const location = { lat: 19.4326, lng: -99.1332 };
-
-            const map = new google.maps.Map(document.getElementById('map'), {
+            mapaPrincipal = new google.maps.Map(document.getElementById('map'), {
                 zoom: 12,
-                center: location,
+                center: centroDefault,
                 styles: [
                     { elementType: 'geometry', stylers: [{ color: '#f5f5f5' }] },
                     { elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
@@ -555,14 +1223,46 @@
                 ]
             });
 
-            new google.maps.Marker({
-                position: location,
-                map: map,
-                title: "Huellitas",
+            infoWindowGlobal = new google.maps.InfoWindow();
+
+            mascotasValidasGlobales = (mascotasMapa || []).filter((mascota) => {
+                return !(
+                    mascota.lat === null ||
+                    mascota.lng === null ||
+                    isNaN(parseFloat(mascota.lat)) ||
+                    isNaN(parseFloat(mascota.lng))
+                );
             });
+
+            if (mascotasValidasGlobales.length === 0) {
+                new google.maps.Marker({
+                    position: centroDefault,
+                    map: mapaPrincipal,
+                    title: "Huellitas"
+                });
+                actualizarContadorMapa(0);
+                return;
+            }
+
+            aplicarFiltroMapa();
+
+            const filtroSelect = document.getElementById('mapSizeFilter');
+            const resetBtn = document.getElementById('resetMapFilter');
+
+            if (filtroSelect) {
+                filtroSelect.addEventListener('change', aplicarFiltroMapa);
+            }
+
+            if (resetBtn) {
+                resetBtn.addEventListener('click', function () {
+                    if (filtroSelect) filtroSelect.value = '';
+                    aplicarFiltroMapa();
+                });
+            }
         }
     </script>
 
+    <script src="https://unpkg.com/@googlemaps/markerclusterer/dist/index.min.js"></script>
     <script async
         src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBc0ayJ2DFtTAuAHyX4X6Dp9Q4ipYSJVPM&callback=initMap">
     </script>

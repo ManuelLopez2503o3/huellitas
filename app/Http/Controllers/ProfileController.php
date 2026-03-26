@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\ProfileUpdateRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -18,33 +17,44 @@ class ProfileController extends Controller
      */
     public function edit(Request $request): View
     {
-        // Solo seleccionamos los campos necesarios
-        $user = Usuario::select('id_usuario','nombre','apellidos','correo','numero_tel')->find($request->user()->id_usuario);
+        $usuario = Auth::guard('usuario')->user();
 
-        return view('profile.edit', ['user' => $user]);
+        $perros = Perro::where('user_id', $usuario->id_usuario)
+            ->with('adopciones')
+            ->get();
+
+        return view('perfil', compact('usuario', 'perros'));
     }
 
     /**
      * Actualizar información del perfil
      */
-    public function update(ProfileUpdateRequest $request): RedirectResponse
+    public function update(Request $request): RedirectResponse
     {
-        $user = $request->user();
-        $user->fill($request->validated());
+        $usuario = Auth::guard('usuario')->user();
+
+        $request->validate([
+            'nombre' => ['required', 'string', 'max:255'],
+            'apellidos' => ['required', 'string', 'max:255'],
+            'correo' => ['required', 'email', 'max:255', 'unique:usuarios,correo,' . $usuario->id_usuario . ',id_usuario'],
+            'numero_tel' => ['nullable', 'string', 'max:20'],
+            'imagen' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+        ]);
+
+        $usuario->nombre = $request->nombre;
+        $usuario->apellidos = $request->apellidos;
+        $usuario->correo = $request->correo;
+        $usuario->numero_tel = $request->numero_tel;
 
         if ($request->hasFile('imagen')) {
             $imagen = file_get_contents($request->file('imagen')->getRealPath());
             $extension = $request->file('imagen')->extension();
-            $user->imagen = 'data:image/' . $extension . ';base64,' . base64_encode($imagen);
+            $usuario->imagen = 'data:image/' . $extension . ';base64,' . base64_encode($imagen);
         }
 
-        if ($user->isDirty('correo')) {
-            $user->email_verified_at = null;
-        }
+        $usuario->save();
 
-        $user->save();
-
-        return Redirect::route('profile.edit')->with('status', 'profile-updated');
+        return Redirect::back()->with('status', 'profile-updated');
     }
 
     /**
@@ -52,14 +62,11 @@ class ProfileController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
-        $request->validateWithBag('userDeletion', [
-            'password' => ['required', 'current_password'],
-        ]);
+        $usuario = Auth::guard('usuario')->user();
 
-        $user = $request->user();
-        Auth::logout();
+        Auth::guard('usuario')->logout();
 
-        $user->delete();
+        $usuario->delete();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
@@ -72,14 +79,12 @@ class ProfileController extends Controller
      */
     public function verPerfil($usuarioId)
     {
-        // Solo traer campos necesarios para la vista
-        $usuario = Usuario::select('id_usuario', 'nombre', 'apellidos', 'correo')
-                    ->findOrFail($usuarioId);
+        $usuario = Usuario::select('id_usuario', 'nombre', 'apellidos', 'correo', 'numero_tel', 'imagen')
+            ->findOrFail($usuarioId);
 
-        // Traer perros del usuario, solo campos esenciales
         $perros = Perro::where('user_id', $usuarioId)
-                    ->select('id','nombre','tamano','direccion','estatus','imagen')
-                    ->get();
+            ->with('adopciones')
+            ->get();
 
         return view('perfil', compact('usuario', 'perros'));
     }

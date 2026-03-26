@@ -1,21 +1,27 @@
  
     :root {
-      --bg-grad: linear-gradient(180deg, #4f46e5 0%, #020617 70%);
-      --brand: #6366f1;
-      --brand-soft: #a855f7;
-      --brand-soft2: #f97316;
-      --text: #020617;
-      --muted: #64748b;
-      --card-bg: rgba(255, 255, 255, 0.96);
-      --card-bg-soft: rgba(248, 250, 252, 0.92);
-      --border-subtle: rgba(148, 163, 184, 0.35);
-      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.35);
-      --shadow-strong: 0 24px 60px rgba(15, 23, 42, 0.55);
-      --radius-lg: 20px;
-      --radius-pill: 999px;
-      --transition-fast: 0.18s ease-out;
-      --transition-med: 0.25s ease;
-    }
+  --bg-grad: linear-gradient(180deg, #00b4d8 0%, #0077b6 70%);
+
+  --brand: #00b4d8;
+  --brand-soft: #48cae4;
+  --brand-soft2: #f97316;
+
+  --text: #020617;
+  --muted: #ffffff;
+
+  --card-bg: rgba(255, 255, 255, 0.96);
+  --card-bg-soft: rgba(248, 250, 252, 0.92);
+  --border-subtle: rgba(148, 163, 184, 0.35);
+
+  --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.35);
+  --shadow-strong: 0 24px 60px rgba(15, 23, 42, 0.55);
+
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --transition-fast: 0.18s ease-out;
+  --transition-med: 0.25s ease;
+}
 
     * { box-sizing: border-box; }
     html, body { height: 100%; }
@@ -55,7 +61,7 @@
     }
     .brand i {
       font-size: 26px;
-      background: radial-gradient(circle at 30% 30%, #f97316, #a855f7);
+      background: radial-gradient(circle at 30% 30%, #f97316, #00b4d8);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;

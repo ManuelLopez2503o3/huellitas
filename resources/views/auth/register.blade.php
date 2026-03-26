@@ -26,8 +26,7 @@
 
     <!-- FORMULARIO DE REGISTRO -->
     <div class="auth-container glass">
-        <img src="{{ asset('images/LogoHuellitas.jpg') }}" alt="Logo Huellitas" class="logo-small">
-        <h1>Registrarse</h1>
+<img src="{{ asset('images/logoHuellitas.png') }}" alt="Logo de Huellitas, una plataforma para la adopción responsable de perros">        <h1>Registrarse</h1>
 
         @if ($errors->any())
             <div class="error-message">

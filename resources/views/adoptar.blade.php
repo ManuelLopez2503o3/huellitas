@@ -7,142 +7,255 @@
     <title>Adoptar - Huellitas</title>
     <link rel="stylesheet" href="{{ asset('css/General.css') }}">
     <link rel="stylesheet" href="{{ asset('css/templatemo-glossy-touch.css') }}">
+
     <style>
-        /* Estilo para el contenedor de las tarjetas de adopción */
-.adoptar-cards {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-    padding: 20px; /* Espaciado entre las tarjetas */
-}
+        .catalogo-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
 
-/* Estilo para cada tarjeta de mascota */
-.card {
-    width: 300px;           /* Ancho fijo para cada tarjeta */
-    margin: 10px;
-    border-radius: 15px;     /* Bordes redondeados */
-    overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);  /* Sombra sutil */
-    background-color: #fff;
-    text-align: center;
-}
+        .filtros-box {
+            margin: 30px auto 20px auto;
+            padding: 20px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.10);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
 
-/* Estilo para las imágenes dentro de las tarjetas */
-.card img {
-    width: 100%;            /* La imagen ocupa el 100% del ancho de la tarjeta */
-    height: 200px;          /* Altura fija para la imagen */
-    object-fit: cover;      /* Mantener la proporción de la imagen */
-    border-radius: 10px;    /* Bordes redondeados en la imagen */
-}
+        .filtros-titulo {
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+        }
 
-/* Títulos y texto dentro de la tarjeta */
-.card h3 {
-    font-size: 20px;
-    padding: 10px;
-    color: #333;
-    font-weight: bold;
-}
+        .filtros-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 14px;
+        }
 
-/* Descripción de la mascota */
-.card p {
-    font-size: 14px;
-    padding: 0 10px 10px 10px;
-    color: #555;
-}
+        .filtro-input,
+        .filtro-select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.88);
+            color: #1f2937;
+            outline: none;
+            font-size: 15px;
+        }
 
-/* Estilo para los botones de adoptar y ver ubicación */
-.cta-button, .btn-glass-info {
-    display: block;
-    width: 80%;
-    margin: 10px auto;
-    padding: 10px;
-    background: rgba(255, 255, 255, 0.3);  /* Fondo con transparencia */
-    color: #ffffff;
-    border-radius: 8px;
-    border: none;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    cursor: pointer;
-    font-weight: bold;
-    transition: background-color 0.3s ease;
-    text-align: center;
-}
+        .filtro-btn {
+            padding: 12px 16px;
+            border: none;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.25);
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: 0.25s ease;
+        }
 
-/* Efecto hover para botones */
-.cta-button:hover, .btn-glass-info:hover {
-    background-color: rgba(255, 255, 255, 0.5);
-}
+        .filtro-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
 
-/* Estilos para el candado (solo visible si el usuario no está autenticado) */
-#candado {
-    text-align: center;
-    padding: 10px;
-    background-color: rgba(255, 0, 0, 0.1);
-    border-radius: 10px;
-}
+        .filtros-acciones {
+            margin-top: 14px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
 
-#candado img {
-    width: 30px;
-    margin-bottom: 10px;
-}
+        .resultado-filtro {
+            color: #fff;
+            font-weight: 600;
+            margin: 0;
+        }
 
-/* Diseño móvil */
-@media (max-width: 768px) {
-    /* Las tarjetas ocuparán el 100% del ancho en móviles */
-    .card {
-        width: 90%;            /* Ancho más pequeño en móviles */
-        margin: 10px auto;
-    }
+        .adoptar-cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            padding: 10px 0 30px 0;
+        }
 
-    .card img {
-        height: 180px;        /* Ajustar la altura de la imagen para que encaje mejor */
-    }
+        .card-mascota {
+            border-radius: 20px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+            display: flex;
+            flex-direction: column;
+            min-height: 100%;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
 
-    .cta-button, .btn-glass-info {
-        width: 100%;          /* Los botones ocupan el 100% del ancho en móviles */
-    }
-}
+        .card-mascota:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.2);
+        }
 
-        /* Estilo para el contenedor del mapa (debajo de las tarjetas) */
+        .card-mascota img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-body-mascota {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .card-mascota h3 {
+            font-size: 1.35rem;
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+        }
+
+        .card-mascota p {
+            font-size: 0.97rem;
+            margin: 0 0 8px 0;
+            color: #f3f4f6;
+            line-height: 1.5;
+            white-space: normal;
+            word-break: normal;
+            overflow-wrap: break-word;
+        }
+
+        .card-mascota strong {
+            color: #ffffff;
+        }
+
+        .publicado-por {
+            font-style: italic;
+            color: #e5e7eb;
+        }
+
+        .ubicacion-texto {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-top: 4px;
+        }
+
+        .acciones-card {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-top: 10px;
+        }
+
+        .cta-button,
+        .btn-glass-info {
+            display: block;
+            width: 100%;
+            margin: 0;
+            padding: 11px 14px;
+            background: rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            border-radius: 10px;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .cta-button:hover,
+        .btn-glass-info:hover {
+            background-color: rgba(255, 255, 255, 0.42);
+        }
+
+        #candado {
+            text-align: center;
+            padding: 12px;
+            background-color: rgba(255, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        #candado img {
+            width: 32px;
+            margin-bottom: 10px;
+        }
+
         .map-container {
-            display: none;            /* Inicialmente oculto */
+            display: none;
             position: relative;
-            width: 90%;               /* Ancho reducido */
-            height: 250px;            /* Altura más pequeña */
-            margin-top: 20px;         /* Separación con el contenido */
-            border-radius: 15px;      /* Bordes redondeados */
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);  /* Sombras suaves */
-            background: rgba(255, 255, 255, 0.7);       /* Fondo translúcido */
-            backdrop-filter: blur(10px);                  /* Efecto de blur */
-            border: 2px solid rgba(255, 255, 255, 0.6);   /* Borde blanco con opacidad */
+            width: 100%;
+            max-width: 1100px;
+            height: 360px;
+            margin: 10px auto 30px auto;
+            border-radius: 18px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.12);
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            overflow: hidden;
         }
 
-        /* Mapa dentro de la sección */
         #mapaUbicacion {
-            width: 100%;              /* Ancho completo */
-            height: 100%;             /* Altura completa */
-            border-radius: 15px;
+            width: 100%;
+            height: 100%;
         }
 
-        /* Botón de cierre */
-        .btn-close {
+        .btn-close-map {
             position: absolute;
-            top: 10px;
-            right: 10px;
-            background-color: rgba(255, 255, 255, 0.5);
+            top: 12px;
+            right: 12px;
+            z-index: 5;
+            background-color: rgba(255, 255, 255, 0.85);
             color: #000;
             border: none;
             border-radius: 50%;
             font-size: 18px;
-            padding: 8px;
+            width: 38px;
+            height: 38px;
             cursor: pointer;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
         }
 
-        /* Estilo para los botones de ubicación y adoptar */
-        .btn-glass-info, .cta-button, .nav-link-select {
+        .mensaje-vacio {
+            text-align: center;
+            color: white;
+            margin-top: 20px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        .sin-mascotas {
+            text-align: center;
+            color: white;
+            margin-top: 20px;
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .nav-link-select {
             padding: 10px;
-            background: rgba(255, 255, 255, 0.3);  /* Fondo con transparencia */
+            background: rgba(255, 255, 255, 0.3);
             color: #ffffff;
             border-radius: 8px;
             border: none;
@@ -152,25 +265,39 @@
             transition: background-color 0.3s ease;
         }
 
-        /* Efecto hover para botones */
-        .btn-glass-info:hover, .cta-button:hover, .nav-link-select:hover {
+        .nav-link-select:hover {
             background-color: rgba(255, 255, 255, 0.5);
         }
 
-        /* Diseño móvil */
-        @media (max-width: 768px) {
-            .map-container {
-                width: 100%;  /* En móviles, el mapa ocupa el 100% de la pantalla */
-                height: 250px; /* Mantengo la altura pequeña */
+        @media (max-width: 1100px) {
+            .adoptar-cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
-            .cta-button, .btn-glass-info {
-                font-size: 14px; /* Reducir el tamaño del texto en botones para móvil */
-                padding: 8px; /* Reducir el padding */
+            .filtros-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .adoptar-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .filtros-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .catalogo-container {
+                padding: 14px;
+            }
+
+            .map-container {
+                height: 300px;
             }
 
             .nav-links {
-                flex-direction: column;  /* Los links se apilan en móviles */
+                flex-direction: column;
                 text-align: center;
             }
 
@@ -179,8 +306,8 @@
             }
 
             .nav-link-select {
-                font-size: 14px; /* Ajuste de tamaño en móvil */
-                padding: 8px; /* Ajuste del tamaño del botón */
+                font-size: 14px;
+                padding: 8px;
             }
         }
     </style>
@@ -202,7 +329,7 @@
             <nav class="glass">
                 <div class="logo" onclick="showPage('home')">
                     <div class="logo-icon">
-                        <img src="images/LogoHuellitas.jpg" alt="Logo">
+                        <img src="{{ asset('images/logoHuellitas.png') }}" alt="Logo de Huellitas, una plataforma para la adopción responsable de perros">
                     </div>
                     <span></span>
                 </div>
@@ -212,17 +339,6 @@
                     <a href="{{ route('sobreNosotros') }}" class="nav-link">Sobre Nosotros</a>
                     <a href="{{ route('adoptar') }}" class="nav-link">Adoptar</a>
                     <a href="{{ route('contenidoEducativo') }}" class="nav-link">Contenido Educativo</a>
-
-                    @auth('usuario')
-                        <form action="{{ route('adoptar') }}" method="GET" style="display:inline;">
-                            <select name="filtro" onchange="this.form.submit()" class="nav-link-select">
-                                <option value="">Filtrar por tamaño</option>
-                                <option value="pequeno">Perros pequeños</option>
-                                <option value="mediano">Perros medianos</option>
-                                <option value="grande">Perros grandes</option>
-                            </select>
-                        </form>
-                    @endauth
 
                     @guest('usuario')
                         <a href="{{ route('login') }}" class="nav-link">Iniciar Sesión</a>
@@ -239,92 +355,272 @@
         </div>
     </header>
 
-    <!-- Vista de las Mascotas -->
-    <div class="adoptar-cards">
-        @foreach ($mascotas as $mascota)
-            <div class="card">
-                <img src="{{ $mascota->imagen ?? asset('images/default-dog.jpg') }}" alt="{{ $mascota->nombre }}" 
-                     style="width:100%; height:200px; object-fit:cover; border-radius:10px;">
-                <h3>{{ $mascota->nombre }}</h3>
-                <p>{{ $mascota->descripcion }}</p>
-                <p><strong>Tamaño:</strong> {{ ucfirst($mascota->tamano) }}</p>
+    <div class="catalogo-container">
+        <!-- FILTROS -->
+        <div class="filtros-box">
+            <h2 class="filtros-titulo">Buscar mascota</h2>
 
-                @if ($mascota->usuario)
-                    <p><em>Publicado por: {{ $mascota->usuario->nombre }} {{ $mascota->usuario->apellidos }}</em></p>
-                @else
-                    <p><em>Publicado por: Usuario desconocido</em></p>
-                @endif
+            <div class="filtros-grid">
+                <input
+                    type="text"
+                    id="busquedaMascota"
+                    class="filtro-input"
+                    placeholder="Buscar por nombre, descripción, dirección o publicador"
+                >
 
-                @guest('usuario')
-                    <div id="candado">
-                        <img src="{{ asset('images/candado.png') }}" alt="Candado" />
-                        <p>Para adoptar, debes iniciar sesión.</p>
-                    </div>
-                @endguest
+                <select id="filtroTamano" class="filtro-select">
+                    <option value="">Todos los tamaños</option>
+                    <option value="pequeno">Pequeño</option>
+                    <option value="mediano">Mediano</option>
+                    <option value="grande">Grande</option>
+                </select>
 
-                @auth('usuario')
-                    <form action="{{ route('formadoptar') }}" method="GET">
-                        <input type="hidden" name="mascota_id" value="{{ $mascota->id }}">
-                        <button type="submit" class="cta-button">Adoptar</button>
-                    </form>
-                @endauth
+                <select id="filtroUbicacion" class="filtro-select">
+                    <option value="">Todas las mascotas</option>
+                    <option value="con-ubicacion">Solo con ubicación</option>
+                    <option value="sin-ubicacion">Solo sin ubicación</option>
+                </select>
 
-                <!-- Mostrar el botón de Ver Ubicación solo si lat y lng están disponibles -->
-                @if($mascota->lat && $mascota->lng)
-                    <button class="btn-glass-info" onclick="showLocation({{ $mascota->lat }}, {{ $mascota->lng }})">
-                        Ver Ubicación
-                    </button>
-                @else
-                    <p><em>Ubicación no disponible</em></p>
-                @endif
+                <button type="button" id="limpiarFiltros" class="filtro-btn">Limpiar filtros</button>
             </div>
-        @endforeach
 
-        <!-- Si no hay mascotas registradas -->
+            <div class="filtros-acciones">
+                <p class="resultado-filtro">
+                    Resultados encontrados: <span id="contadorResultados">{{ $mascotas->count() }}</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- MAPA -->
+        <div id="mapContainer" class="map-container">
+            <button class="btn-close-map" onclick="closeMap()">×</button>
+            <div id="mapaUbicacion"></div>
+        </div>
+
+        <!-- CATÁLOGO -->
+        <div class="adoptar-cards" id="contenedorMascotas">
+            @foreach ($mascotas as $mascota)
+                @php
+                    $tamanoNormalizado = strtolower(str_replace(['ñ', 'á', 'é', 'í', 'ó', 'ú'], ['n', 'a', 'e', 'i', 'o', 'u'], $mascota->tamano ?? ''));
+                    $publicador = $mascota->usuario ? ($mascota->usuario->nombre . ' ' . ($mascota->usuario->apellidos ?? '')) : 'Usuario desconocido';
+                    $direccionMascota = $mascota->direccion ?? 'Ubicación no disponible';
+                @endphp
+
+                <div
+                    class="card-mascota mascota-item"
+                    data-nombre="{{ strtolower($mascota->nombre ?? '') }}"
+                    data-descripcion="{{ strtolower($mascota->descripcion ?? '') }}"
+                    data-tamano="{{ $tamanoNormalizado }}"
+                    data-direccion="{{ strtolower($direccionMascota) }}"
+                    data-publicador="{{ strtolower($publicador) }}"
+                    data-con-ubicacion="{{ ($mascota->lat && $mascota->lng) ? 'si' : 'no' }}"
+                >
+                    <img
+                        src="{{ $mascota->imagen ?? asset('images/default-dog.jpg') }}"
+                        alt="{{ $mascota->nombre }}"
+                    >
+
+                    <div class="card-body-mascota">
+                        <h3>{{ $mascota->nombre }}</h3>
+
+                        <p>{{ $mascota->descripcion }}</p>
+                        <p><strong>Tamaño:</strong> {{ ucfirst($mascota->tamano) }}</p>
+
+                        @if ($mascota->usuario)
+                            <p class="publicado-por"><em>Publicado por: {{ $mascota->usuario->nombre }} {{ $mascota->usuario->apellidos }}</em></p>
+                        @else
+                            <p class="publicado-por"><em>Publicado por: Usuario desconocido</em></p>
+                        @endif
+
+                        <p class="ubicacion-texto">
+                            <strong>Ubicación:</strong>
+                            {{ $direccionMascota }}
+                        </p>
+
+                        <div class="acciones-card">
+                            @guest('usuario')
+                                <div id="candado">
+                                    <img src="{{ asset('images/candado.png') }}" alt="Candado" />
+                                    <p>Para adoptar, debes iniciar sesión.</p>
+                                </div>
+                            @endguest
+
+                            @auth('usuario')
+                                <form action="{{ route('formadoptar') }}" method="GET">
+                                    <input type="hidden" name="mascota_id" value="{{ $mascota->id }}">
+                                    <button type="submit" class="cta-button">Adoptar</button>
+                                </form>
+                            @endauth
+
+                            @if($mascota->lat && $mascota->lng)
+                                <button
+                                    class="btn-glass-info"
+                                    onclick="showLocation(
+                                        {{ $mascota->lat }},
+                                        {{ $mascota->lng }},
+                                        @js($mascota->nombre),
+                                        @js($direccionMascota),
+                                        @js($mascota->tamano)
+                                    )"
+                                >
+                                    Ver Ubicación
+                                </button>
+                            @else
+                                <p><em>Ubicación no disponible</em></p>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+
         @if ($mascotas->isEmpty())
-            <p style="text-align:center; color:white; margin-top:20px;">No hay mascotas registradas aún 🐶</p>
+            <p class="sin-mascotas">No hay mascotas registradas aún 🐶</p>
         @endif
-    </div>
 
-    <!-- Contenedor para el mapa -->
-    <div id="mapContainer" class="map-container">
-        <button class="btn-close" onclick="closeMap()">X</button>
-        <div id="mapaUbicacion"></div>
+        <p id="mensajeSinResultados" class="mensaje-vacio">
+            No se encontraron mascotas con esos filtros.
+        </p>
     </div>
 
     <script>
-        function showLocation(lat, lng) {
-            // Muestra el contenedor del mapa
-            document.getElementById("mapContainer").style.display = "block";
-            
-            // Inicializa el mapa con las coordenadas de la mascota
-            var map = new google.maps.Map(document.getElementById('mapaUbicacion'), {
-                center: { lat: lat, lng: lng },
-                zoom: 14
+        let mapaUbicacion = null;
+        let marcadorUbicacion = null;
+        let infoWindowUbicacion = null;
+
+        function showLocation(lat, lng, nombre = 'Mascota', direccion = 'Ubicación disponible', tamano = 'No especificado') {
+            const mapContainer = document.getElementById("mapContainer");
+            mapContainer.style.display = "block";
+
+            const posicion = { lat: parseFloat(lat), lng: parseFloat(lng) };
+
+            mapaUbicacion = new google.maps.Map(document.getElementById('mapaUbicacion'), {
+                center: posicion,
+                zoom: 15
             });
 
-            // Coloca el marcador
-            var marker = new google.maps.Marker({
-                map: map,
-                position: { lat: lat, lng: lng },
-                title: 'Ubicación del perro'
+            marcadorUbicacion = new google.maps.Marker({
+                map: mapaUbicacion,
+                position: posicion,
+                title: nombre
             });
+
+            const contenido = `
+                <div style="max-width:240px; color:#111827;">
+                    <h6 style="margin:0 0 8px 0; font-weight:700;">${nombre}</h6>
+                    <p style="margin:0 0 6px 0;"><strong>Tamaño:</strong> ${tamano}</p>
+                    <p style="margin:0;"><strong>Dirección:</strong> ${direccion}</p>
+                </div>
+            `;
+
+            infoWindowUbicacion = new google.maps.InfoWindow({
+                content: contenido
+            });
+
+            infoWindowUbicacion.open(mapaUbicacion, marcadorUbicacion);
+
+            mapContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
         function closeMap() {
-            // Oculta el contenedor del mapa
             document.getElementById("mapContainer").style.display = "none";
         }
 
-        // Cargar el mapa de Google
-        function initMap() {}
-        google.maps.event.addDomListener(window, 'load', initMap);
+        function normalizarTexto(texto) {
+            return (texto || '')
+                .toString()
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '');
+        }
+
+        function aplicarFiltros() {
+            const textoBusqueda = normalizarTexto(document.getElementById('busquedaMascota').value);
+            const filtroTamano = normalizarTexto(document.getElementById('filtroTamano').value);
+            const filtroUbicacion = normalizarTexto(document.getElementById('filtroUbicacion').value);
+
+            const cards = document.querySelectorAll('.mascota-item');
+            let visibles = 0;
+
+            cards.forEach(card => {
+                const nombre = normalizarTexto(card.dataset.nombre);
+                const descripcion = normalizarTexto(card.dataset.descripcion);
+                const tamano = normalizarTexto(card.dataset.tamano);
+                const direccion = normalizarTexto(card.dataset.direccion);
+                const publicador = normalizarTexto(card.dataset.publicador);
+                const conUbicacion = normalizarTexto(card.dataset.conUbicacion);
+
+                const coincideTexto =
+                    !textoBusqueda ||
+                    nombre.includes(textoBusqueda) ||
+                    descripcion.includes(textoBusqueda) ||
+                    tamano.includes(textoBusqueda) ||
+                    direccion.includes(textoBusqueda) ||
+                    publicador.includes(textoBusqueda);
+
+                const coincideTamano =
+                    !filtroTamano ||
+                    tamano === filtroTamano;
+
+                const coincideUbicacion =
+                    !filtroUbicacion ||
+                    (filtroUbicacion === 'con-ubicacion' && conUbicacion === 'si') ||
+                    (filtroUbicacion === 'sin-ubicacion' && conUbicacion === 'no');
+
+                if (coincideTexto && coincideTamano && coincideUbicacion) {
+                    card.style.display = 'flex';
+                    visibles++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            document.getElementById('contadorResultados').textContent = visibles;
+            document.getElementById('mensajeSinResultados').style.display = visibles === 0 ? 'block' : 'none';
+        }
+
+        function limpiarFiltros() {
+            document.getElementById('busquedaMascota').value = '';
+            document.getElementById('filtroTamano').value = '';
+            document.getElementById('filtroUbicacion').value = '';
+            aplicarFiltros();
+        }
+
+        function initMap() {
+            // mapa vacío inicial, el real se abre cuando se da clic en "Ver Ubicación"
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const busqueda = document.getElementById('busquedaMascota');
+            const filtroTamano = document.getElementById('filtroTamano');
+            const filtroUbicacion = document.getElementById('filtroUbicacion');
+            const limpiar = document.getElementById('limpiarFiltros');
+
+            if (busqueda) {
+                busqueda.addEventListener('input', aplicarFiltros);
+            }
+
+            if (filtroTamano) {
+                filtroTamano.addEventListener('change', aplicarFiltros);
+            }
+
+            if (filtroUbicacion) {
+                filtroUbicacion.addEventListener('change', aplicarFiltros);
+            }
+
+            if (limpiar) {
+                limpiar.addEventListener('click', limpiarFiltros);
+            }
+
+            aplicarFiltros();
+        });
     </script>
 
     <script async defer
         src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBc0ayJ2DFtTAuAHyX4X6Dp9Q4ipYSJVPM&callback=initMap">
     </script>
-<div id="footer">
+
+    <div id="footer">
         <div class="container">
             <footer class="glass">
                 <div class="footer-content">
@@ -336,7 +632,7 @@
                         <a href="#contact" onclick="showPage('contact')" aria-label="Ir a la sección de contacto">Contacto</a>
                     </div>
                     <div class="copyright">
-                        &copy; 2025 Huellitas. Todos los derechos reservados. Desarrollado con tecnologías web modernas. 
+                        &copy; 2025 Huellitas. Todos los derechos reservados. Desarrollado con tecnologías web modernas.
                         Diseño proporcionado por <a rel="nofollow" href="https://templatemo.com" target="_blank">TemplateMo</a>
                     </div>
                 </div>

@@ -89,11 +89,12 @@ button, input, select, textarea {
 
  /* Fondo y layout base */
 body {
-  background: 
-    linear-gradient(135deg, 
-    #a41ddf 0%, 
-    #8c469de6 30%, 
-    #9753dfcc 100%);
+  background: linear-gradient(
+    135deg,
+    #00b4d8 0%,
+    #0077b6 50%,
+    #023e8a 100%
+  );
   background-size: cover;
   background-position: center;
   min-height: 100vh;
